@@ -13,6 +13,8 @@ main {
     max-width: $cantina-max-width;
     margin: 0 auto;
     padding: 2rem 1.5rem;
+    // Perquè una taula ampla es desplaci dins la seva caixa i no faci més ampla tota la pàgina
+    min-width: 0;
 
     h1 {
         margin-bottom: 1.5rem;

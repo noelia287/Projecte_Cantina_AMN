@@ -2,12 +2,6 @@
 
 require_once __DIR__ . '/funcions.php';
 
-// Franges que es poden assignar a un producte
-define('FRANGES_VALIDES', ['esmorzar', 'dinar', 'berenar']);
-
-// Mida màxima de la imatge d'un producte (5 MB)
-define('MIDA_MAX_IMATGE', 5 * 1024 * 1024);
-
 
 // FUNCIÓ: LLEGIR LES DADES DEL FORMULARI
 // Rep el $_POST del sidebar i retorna les dades netes (sense espais i només amb franges permeses)

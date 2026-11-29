@@ -1,8 +1,5 @@
 // IMPORTS  
-// Font Awesome: només el CSS base i les icones sòlides
-import '@fortawesome/fontawesome-free/css/fontawesome.min.css'
-import '@fortawesome/fontawesome-free/css/solid.min.css'
-import '../css/style.scss'
+import '../scss/style.scss'
 import './formulari.js'
 import './carret.js'
 
@@ -39,11 +36,11 @@ function applyTheme(theme) {
         themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
         themeButton.setAttribute("aria-label", theme === "dark" ? "Canviar a tema clar" : "Canviar a tema fosc");
     }
-    try { localStorage.setItem("theme", theme); } catch (e) {}
+    try { localStorage.setItem("theme", theme); } catch { /* si falla, el tema no es guarda */ }
 }
 
 const savedTheme = (function () {
-    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    try { return localStorage.getItem("theme"); } catch { return null; }
 })() || html.getAttribute("data-theme") || "dark";
 
 applyTheme(savedTheme);

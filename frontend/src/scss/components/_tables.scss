@@ -72,6 +72,25 @@
         &.veure { background: var(--color-primary); }
         &.eliminar { background: var(--color-error); }
     }
+
+    // El preu no es parteix en dues línies (el "€" no baixa a sota)
+    @media (max-width: $bp-tablet) {
+        .preu {
+            white-space: nowrap;
+        }
+    }
+
+    // Mòbil: menys espai a les cel·les i imatges més petites perquè la taula sigui més estreta
+    @media (max-width: $bp-mobile) {
+        th, td {
+            padding: 6px;
+        }
+
+        img {
+            width: 40px;
+            height: 40px;
+        }
+    }
 }
 
 /* Capçalera de l'administració: títol i botó d'afegir producte */
@@ -81,6 +100,11 @@
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
+
+    // Si no hi cap, "Afegir producte" baixa a sota del títol
+    @media (max-width: $bp-mobile) {
+        flex-wrap: wrap;
+    }
 }
 
 .admin__afegir {

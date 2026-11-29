@@ -8,6 +8,11 @@ import { defineConfig } from 'vite';
 // de desenvolupament o executi la compilació.
 export default defineConfig({
 
+  // Rutes relatives als fitxers compilats.
+  // Així el CSS de dist/ troba les fonts i les imatges
+  // encara que la web no estigui a l'arrel del servidor.
+  base: './',
+
   // Configuració del servidor de desenvolupament.
   server: {
 
@@ -25,11 +30,6 @@ export default defineConfig({
   // Configuració de la compilació per a producció.
   build: {
 
-    // Genera un fitxer manifest.json.
-    // Conté informació sobre els fitxers CSS i JS generats
-    // i permet que PHP els identifiqui automàticament.
-    manifest: true,
-
     // Indica la carpeta on es guardaran els fitxers compilats.
     // En aquest cas, els recursos es generaran dins de dist/.
     outDir: 'dist',
@@ -46,6 +46,14 @@ export default defineConfig({
       // A partir d'aquest fitxer, Vite detectarà els mòduls JS
       // importats i el Sass associat per generar els recursos.
       input: 'src/js/main.js',
+
+      // Noms fixos per als fitxers compilats (sense codi al nom).
+      // Així layout.php els pot enllaçar directament: main.js i main.css.
+      output: {
+        entryFileNames: 'assets/[name].js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: 'assets/[name][extname]',
+      },
     },
   },
 });

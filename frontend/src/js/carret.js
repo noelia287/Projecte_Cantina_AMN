@@ -1,11 +1,12 @@
 // Elements de la pàgina de compra: llista de productes, selectors de quantitat i total del tiquet
 const llista = document.querySelector(".productes");
-const caixes = document.querySelectorAll(".producte__quantitat");
+// Array.from converteix la llista d'elements en un array, per poder fer servir reduce
+const caixes = Array.from(document.querySelectorAll(".producte__quantitat"));
 const total = document.querySelector(".tiquet-viu__total");
 
 // VARIABLES: CARRET GUARDAT AL NAVEGADOR
 // Quantitats guardades al navegador. Si no n'hi ha, comença buit
-let carretGuardat = JSON.parse(localStorage.getItem("carret")) || {};
+const carretGuardat = JSON.parse(localStorage.getItem("carret")) || {};
 
 
 // FUNCIÓ: FORMATAR EL PREU
@@ -18,13 +19,12 @@ function formatPreu(preu) {
 // FUNCIÓ: CALCULAR EL TOTAL DEL TIQUET
 // Suma el preu per la quantitat de cada producte i ho mostra al total del tiquet
 function actualitzarTotal() {
-    let suma = 0;
-
-    caixes.forEach(caixa => {
+    // reduce recorre totes les caixes i va acumulant la suma. Comença a 0 (l'últim valor)
+    const suma = caixes.reduce((acumulat, caixa) => {
         const preu = Number(caixa.dataset.preu);
         const quantitat = Number(caixa.querySelector("input").value);
-        suma = suma + preu * quantitat;
-    });
+        return acumulat + preu * quantitat;
+    }, 0);
 
     total.textContent = formatPreu(suma);
 }

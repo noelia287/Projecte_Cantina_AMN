@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    $titol = "Projecte Cantina";
+    $titol = "Panell d'administració";
     require_once "../includes/layout.php";
     require_once "../includes/funcions.php";
     require_once "../includes/funcions_admin.php";
@@ -150,44 +150,46 @@
         <h2>Productes</h2>
         <a href="admin.php?nou=1" class="admin__afegir"><i class="fa-solid fa-plus" aria-hidden="true"></i> Afegir producte</a>
     </div>
-    <table class="taula-admin">
-        <thead>
-            <tr>
-                <th>Imatge</th>
-                <th>Nom</th>
-                <th>Descripció</th>
-                <th>Preu</th>
-                <th>Unitats</th>
-                <th>Franges</th>
-                <th>Accions</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($productes as $p): ?>
-            <tr>
-                <td>
-                    <?php if (!empty($p['imatge'])): ?>
-                        <img src="../frontend/public/<?= htmlspecialchars($p['imatge']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
-                    <?php else: ?>
-                        <div class="sense-imatge"><i class="fa-solid fa-image"></i></div>
-                    <?php endif; ?>
-                </td>
-                <td><?= htmlspecialchars($p['nom']) ?></td>
-                <td><?= htmlspecialchars($p['descripcio']) ?></td>
-                <td><?= number_format($p['preu'], 2, ',', '.') ?> €</td>
-                <td><?= (int)($p['unitats'] ?? 0) ?></td>
-                <td><?= htmlspecialchars(implode(', ', array_map('ucfirst', $p['franges'] ?? []))) ?></td>
-                <td class="accions">
-                    <a href="admin.php?editar=<?= (int)$p['id'] ?>" class="btn-accio editar" title="Editar" aria-label="Editar <?= htmlspecialchars($p['nom']) ?>"><i class="fa-solid fa-pen-to-square"></i></a>
-                    <form method="POST" action="admin.php" onsubmit="return confirm('Segur que vols eliminar aquest producte?');">
-                        <input type="hidden" name="eliminar" value="<?= (int)$p['id'] ?>">
-                        <button type="submit" class="btn-accio eliminar" title="Eliminar" aria-label="Eliminar <?= htmlspecialchars($p['nom']) ?>"><i class="fa-solid fa-trash"></i></button>
-                    </form>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+    <div class="taula-scroll">
+        <table class="taula-admin">
+            <thead>
+                <tr>
+                    <th>Imatge</th>
+                    <th>Nom</th>
+                    <th>Descripció</th>
+                    <th>Preu</th>
+                    <th>Unitats</th>
+                    <th>Franges</th>
+                    <th>Accions</th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($productes as $p): ?>
+                <tr>
+                    <td>
+                        <?php if (!empty($p['imatge'])): ?>
+                            <img src="../frontend/public/<?= htmlspecialchars($p['imatge']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
+                        <?php else: ?>
+                            <div class="sense-imatge"><i class="fa-solid fa-image"></i></div>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= htmlspecialchars($p['nom']) ?></td>
+                    <td><?= htmlspecialchars($p['descripcio']) ?></td>
+                    <td class="preu"><?= number_format($p['preu'], 2, ',', '.') ?> €</td>
+                    <td><?= (int)($p['unitats'] ?? 0) ?></td>
+                    <td><?= htmlspecialchars(implode(', ', array_map('ucfirst', $p['franges'] ?? []))) ?></td>
+                    <td class="accions">
+                        <a href="admin.php?editar=<?= (int)$p['id'] ?>" class="btn-accio editar" title="Editar" aria-label="Editar <?= htmlspecialchars($p['nom']) ?>"><i class="fa-solid fa-pen-to-square"></i></a>
+                        <form method="POST" action="admin.php" onsubmit="return confirm('Segur que vols eliminar aquest producte?');">
+                            <input type="hidden" name="eliminar" value="<?= (int)$p['id'] ?>">
+                            <button type="submit" class="btn-accio eliminar" title="Eliminar" aria-label="Eliminar <?= htmlspecialchars($p['nom']) ?>"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 
 <?php else: ?>
 
@@ -231,7 +233,7 @@
                         <td><?= htmlspecialchars($c['data']) ?></td>
                         <td><?= htmlspecialchars($c['nom'] . ' ' . $c['cognom']) ?></td>
                         <td><?= unitats_tiquet($c) ?></td>
-                        <td><?= format_preu((float) $c['total']) ?></td>
+                        <td class="preu"><?= format_preu((float) $c['total']) ?></td>
                         <td class="accions">
                             <a href="admin.php?apartat=tiquets&tiquet=<?= urlencode($c['numero']) ?>" class="btn-accio veure" title="Veure el tiquet" aria-label="Veure el tiquet <?= htmlspecialchars($c['numero']) ?>"><i class="fa-solid fa-eye"></i></a>
                         </td>

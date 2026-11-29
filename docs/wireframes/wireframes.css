@@ -124,3 +124,29 @@ h1 {
 .ple {
     flex: 1;
 }
+
+/* Administració: panell lateral a la dreta (a l'escriptori i a la tablet) */
+.amb-lateral {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 8px;
+    align-items: start;
+}
+
+.tablet .amb-lateral {
+    grid-template-columns: 1fr 170px;
+}
+
+.lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+    background: #fff;
+    border: 2px solid #333;
+}
+
+/* Contingut que queda darrere del panell lateral */
+.fons {
+    opacity: 0.5;
+}

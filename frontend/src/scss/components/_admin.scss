@@ -53,6 +53,11 @@
     h1 {
         margin-bottom: 0;
     }
+
+    // Si no hi cap, "Tanca la sessió" baixa a sota del títol
+    @media (max-width: $bp-mobile) {
+        flex-wrap: wrap;
+    }
 }
 
 .admin__sortir {

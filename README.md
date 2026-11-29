@@ -15,14 +15,14 @@ Projecte intermodular (M0612 · M0613 · M0615) de Aaron, Marc i Noelia.
 - Node.js i npm (només per compilar el CSS i el JS)
 
 ## Instal·lació
-1. Copiar el projecte a `/opt/lampp/htdocs/Projecte1`.
+1. Clonar o copiar el projecte dins de `htdocs` de XAMPP (per exemple `/opt/lampp/htdocs/Projecte_Cantina_AMN`).
 2. Instal·lar les dependències:
    ```bash
    cd frontend
    npm install
    ```
 3. Donar permís d'escriptura a Apache sobre `data/` i `frontend/public/`.
-4. Obrir `http://localhost/Projecte1/public/index.php`.
+4. Obrir `http://localhost/NOM_DE_LA_CARPETA/public/index.php`.
 
 ## Desenvolupament i producció
 Al fitxer `config/config.php`:

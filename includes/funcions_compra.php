@@ -58,6 +58,29 @@ function calcular_total(array $compra): float {
 }
 
 
+// FUNCIÓ: HI HA PROU ESTOC?
+// Torna a llegir el JSON i retorna true si encara queden prou unitats de tots els productes de la compra
+function hi_ha_estoc(array $compra): bool {
+    $productes = llegir_productes();
+
+    foreach ($compra as $linia) {
+        $producte = buscar_producte($productes, $linia['id']);
+
+        // Si el producte ja no existeix (l'han esborrat des de l'admin), no hi ha estoc
+        if ($producte === null) {
+            return false;
+        }
+
+        // Si se'n volen més de les que queden ara, no hi ha estoc
+        if ($linia['quantitat'] > $producte['unitats']) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
 // FUNCIÓ: CREAR EL TIQUET
 // Crea el tiquet amb les dades de l'usuari i els productes de la compra
 function crear_tiquet(string $nom, string $cognom, string $email, string $tel, array $compra): array {

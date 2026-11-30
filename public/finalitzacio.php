@@ -30,6 +30,11 @@ if (isset($_POST['finalitzar']) && hi_ha_compra()) {
 
     $error = validar_dades($nom, $cognom, $email, $tel);
 
+    // Mentre l'usuari omplia el formulari, algú altre pot haver comprat les últimes unitats
+    if ($error == "" && !hi_ha_estoc($_SESSION['compra'])) {
+        $error = "Algun producte s'ha esgotat mentre feies la compra. Torna a la pàgina de compra.";
+    }
+
     // Si les dades són correctes, es crea el tiquet i es guarda
     if ($error == "") {
         $tiquet = crear_tiquet($nom, $cognom, $email, $tel, $_SESSION['compra']);
